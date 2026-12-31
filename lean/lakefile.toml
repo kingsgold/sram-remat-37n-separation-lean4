@@ -1,0 +1,108 @@
+name = "sram_remat_37n"
+version = "1.0.0"
+moreLeanArgs = ["-j1", "-s16384", "-M1024"]
+
+[[lean_lib]]
+name = "Gap"
+
+[[lean_lib]]
+name = "Diamond"
+
+[[lean_lib]]
+name = "Projection"
+
+[[lean_lib]]
+name = "Accounting"
+
+[[lean_lib]]
+name = "Carry"
+
+[[lean_lib]]
+name = "Walls"
+
+[[lean_lib]]
+name = "Frontier"
+
+[[lean_lib]]
+name = "Plan"
+
+[[lean_lib]]
+name = "Tables"
+
+[[lean_lib]]
+name = "Serial"
+
+[[lean_lib]]
+name = "Exact"
+
+[[lean_lib]]
+name = "Absolute"
+
+[[lean_lib]]
+name = "Canary"
+
+[[lean_lib]]
+name = "River"
+
+[[lean_lib]]
+name = "Ports"
+
+[[lean_lib]]
+name = "Tiles"
+
+[[lean_lib]]
+name = "Stitch"
+
+[[lean_lib]]
+name = "Compose"
+
+[[lean_lib]]
+name = "Scaling"
+
+[[lean_lib]]
+name = "Skyline"
+
+[[lean_lib]]
+name = "Switch"
+
+[[lean_lib]]
+name = "Scatter"
+
+[[lean_lib]]
+name = "Residue"
+
+[[lean_lib]]
+name = "Obstruction"
+
+[[lean_lib]]
+name = "Affine"
+
+[[lean_lib]]
+name = "Rotate"
+
+[[lean_lib]]
+name = "Checks"
+
+[[lean_lib]]
+name = "Templates"
+
+[[lean_lib]]
+name = "Wire"
+
+[[lean_lib]]
+name = "Supply"
+
+[[lean_lib]]
+name = "Threshold"
+
+[[lean_lib]]
+name = "Capacity"
+
+[[lean_lib]]
+name = "Readback"
+
+[[lean_lib]]
+name = "Separation"
+
+[[lean_lib]]
+name = "Emit"

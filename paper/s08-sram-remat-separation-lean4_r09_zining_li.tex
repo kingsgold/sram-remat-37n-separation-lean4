@@ -1,0 +1,270 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Zining Li},
+  pdftitle={Machine-Checked Exact Separation of Segmented Prefix Copies, Ordered Reads, Whole-Tensor Copies, and Rematerialization in Contiguous SRAM}}
+\setlength{\emergencystretch}{2.5em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Machine-Checked Exact Separation of Segmented Prefix Copies, Ordered Reads, Whole-Tensor Copies, and Rematerialization in Contiguous SRAM}
+
+\author{Zining Li\\Independent Researcher}
+\date{December 31, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish machine-checked exact separations among four execution semantics for a synthetic single-sink $37N$-node diamond-chain computation graph sharing a contiguous SRAM arena of total capacity $B$ bytes (including a fixed $64$-byte input page). The lower bounds permit arbitrary integer byte addresses, unbounded rematerialization, multiple simultaneous versions, and cross-stage interleaving; constructive upper bounds execute each node once with non-overlapping writes before releasing old bytes. On the capacity band $7488 \le B < 7744$ (with $\delta = 7744 - B$), segmented prefix copying with two-slice logical gather is feasible for copy-count limit $M$ and payload-byte limit $T$ if and only if $M \ge N$ and $T \ge N \delta$. By contrast, both whole-tensor copying and partial copying restricted to ordered linear reads are feasible if and only if $M \ge N$ and $T \ge 1536 N$: allowing arbitrary fragmentation between reads yields zero payload savings. Pure rematerialization without copies becomes feasible if and only if $B \ge 7744$. At $B = 7743$ bytes and $N = 4$, segmented prefix reads transfer $4$ bytes across $4$ moves, whole-tensor copies transfer $6144$ bytes across $4$ moves, and pure rematerialization remains infeasible. On the mixed capacity band $6784 \le B < 6912$, a single $4$-copy-per-segment prefix-rotation schedule achieves $(4N, N(2304 - 3(B - 6784)))$, strictly dominating all $N+1$ non-dominated whole-copy Pareto frontier points by at least $2304N$ bytes while keeping the minimum copy count $4N$. Thirty-nine pure-\texttt{Init} Lean~4.36.0 modules ($290$ theorem declarations, $201$ audited public axiom reports, zero \texttt{set\_option} directives, zero Mathlib) verify every bound end-to-end and pass \texttt{leanchecker -v}, paired with an independent Python byte-address machine replaying $641$ single-stage exports, $10$ four-stage traces, and $13$ destructive negative controls. Findings apply solely to this synthetic $37N$ graph family without hardware latency modeling, and the exact segmented-copy optimum on $6784$--$6911$ bytes remains open with a $384N$-byte gap.
+\end{abstract}
+
+\section{Introduction}
+
+Static memory planning for neural network accelerators trades computation against contiguous on-chip SRAM capacity \cite{sethi1975,buchsbaum2003dsa,chen2016sublinear}. Checkpointing and rematerialization frameworks reduce peak live bytes along chains and general directed acyclic graphs \cite{griewank2000revolve,jain2019checkmate,beaumont2024rotor,kirisame2020dtr,bartan2023moccasin}. Joint lifetime and address planners combine scheduling, placement, and tensor replacement to prevent fragmentation from erasing logical memory savings \cite{steiner2022olla,li2023cosma,jin2023peak,lamprakos2025futureproof,huang2025stalloc}, while tiled attention kernels orchestrate explicit SRAM transfers around fixed buffers \cite{dao2022flashattention,shah2024fa3}.
+
+When a tensor must move inside a tight contiguous arena to make room for later intermediates, two design choices arise: copy the entire tensor, or copy only a short prefix into adjacent free space and leave the untouched suffix in place. Leaving the suffix in place turns a single contiguous array into a rotated two-slice view. We ask whether a consumer must support segmented logical gathering to benefit from partial copying, or whether splitting idle tensors between reads already reduces required payload bytes.
+
+We answer this question exactly on an infinite family of synthetic $37N$-node single-sink diamond chains ($N \ge 1$) formalized in pure-\texttt{Init} Lean~4.36.0 \cite{demoura2021lean4}. Every version is born at a contiguous interval of integer byte addresses; while live, each logical byte occupies a distinct physical byte address. We compare four execution semantics on the same graph and capacity $B$:
+\begin{enumerate}
+  \item \textbf{Pure rematerialization (\texttt{Remat})}: zero byte moves; every read targets one contiguous interval.
+  \item \textbf{Whole-tensor copy (\texttt{Whole})}: each relocation charges the full tensor width; every read targets one contiguous interval in logical order.
+  \item \textbf{Partial copy with ordered reads (\texttt{Readable})}: arbitrary sub-interval moves are permitted and idle versions may scatter across memory, yet every active read edge must access a version stored contiguously in logical order from a single base address.
+  \item \textbf{Segmented prefix copy (\texttt{Scatter.Feasible})}: partial moves are permitted and consumers may assemble a tensor in logical order from up to two physical slices.
+\end{enumerate}
+
+All lower bounds permit arbitrary integer addresses, unbounded recomputation, multiple live versions of the same logical node, and cross-stage interleaving. All upper bounds compute each node once, align initial layouts, and write destination bytes before releasing source bytes.
+
+\section{The \texorpdfstring{$37N$}{37N} Diamond Chain and Whole-Copy Pareto Frontier}
+
+Each segment $j \in \{0, \dots, N-1\}$ consists of $37$ compute nodes organized around four eight-node diamond cores with unit widths $u_s \in \{1536, 1472, 1408, 1344\}$ bytes ($u_s = (24 - s) \cdot 64$ for $s = 0, 1, 2, 3$), intermediate tips, and a single $64$-byte handoff output \texttt{out}. Segment $0$ reads a pinned $64$-byte external input at $[0, 64)$, and each subsequent segment $j \ge 1$ reads the output of segment $j - 1$. Only the final output of segment $N - 1$ is required at termination. All segments share one SRAM arena of total capacity $B$ bytes, leaving suffix capacity $C = B - 64$ bytes above the pinned input.
+
+The module hierarchy builds bottom-up in four layers:
+\begin{itemize}
+\begingroup\emergencystretch=3em\sloppy
+  \item \texttt{Gap} ($5$ modules): establishes that an unmovable four-slot execution of an eight-node core cannot complete under the tight capacity budget (five-slot lower bound in \texttt{Gap.Unbounded}) and proves \texttt{Gap.lower} on read-edge coexistence.
+  \item \texttt{Diamond} ($12$ modules): derives the exact single-stage whole-copy feasibility set $F(B)$ (\texttt{Diamond.Fits}) via global log projection.
+  \item \texttt{River} ($8$ modules): composes $N$ stages into a single-sink $37N$-node chain (\texttt{River.Run}), projects global logs onto individual segments despite interleaving, and connects stage $j$ to stage $j+1$ via handoff ticks $80j$ and $80j+1$ (\texttt{Ports.cross}, \texttt{Stitch.stitch}).
+  \item \texttt{Scatter} through \texttt{Separation} plus \texttt{Emit} ($14$ modules): formalizes byte-level residue columns, ordered-read pinning, prefix-rotation templates, exact three-way separation, and mixed-band dominance.\par\endgroup
+\end{itemize}
+
+For whole-tensor copying, \texttt{Compose.convolution} proves that the exact feasible budget set for the full $37N$-node chain equals the upward closure of the $N$-fold coordinatewise sum of $F(B)$; \texttt{noInterleavingGain} shows cross-stage interleaving and unbounded recomputation yield zero savings. On two contiguous $64$-byte bands, \texttt{Scaling.exactBand} and \texttt{Skyline.skyline} characterize all $N + 1$ non-dominated Pareto pairs $(M, T)$ parameterized by $k \in \{0, \dots, N\}$:
+\begin{align}
+  6784 \le B \le 6847 &: \quad (M, T) = (4N + 2k,\; 5760N - 1152k), \\
+  6848 \le B \le 6911 &: \quad (M, T) = (4N + k,\; 5760N - 1216k).
+\end{align}
+These pairs exhibit exact additive linear separation of $(2N, 1152N\text{ B})$ and $(N, 1216N\text{ B})$ between copy-optimal and payload-optimal endpoints. Assigning symbolic overhead $p$ bytes per move ($576 < p < 1216$), \texttt{Switch.oneByte} proves that increasing $B$ by a single byte from $6847$ to $6848$ flips the unique optimal budget pair from $(4N, 5760N)$ to $(5N, 4544N)$, cutting total cost by $(1216 - p)N$ while raising move count by $N$.
+
+\section{Exact Three-Way Separation on \texorpdfstring{$7488$--$7743$}{7488-7743} Bytes}
+
+On the critical band $7488 \le B < 7744$, let $\delta = 7744 - B$, so $1 \le \delta \le 256$. Table~\ref{tab:three-way} records the exact simultaneous feasibility region of every model.
+
+\begin{table}[t]
+\centering
+\caption{Exact simultaneous feasibility of move count $M$ and payload bytes $T$ on the $37N$ diamond chain for $7488 \le B < 7744$ ($\delta = 7744 - B$) and pure-rematerialization threshold $B = 7744$.}
+\label{tab:three-way}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Execution Model & Lean Theorem(s) & Feasible $M$ & Feasible $T$ (bytes) \\
+\midrule
+Segmented prefix copy (\texttt{Scatter.Feasible}) & \texttt{splitExact}, \texttt{oneByteEach} & $M \ge N$ & $T \ge N(7744 - B)$ \\
+Partial copy, ordered reads only (\texttt{Readable}) & \texttt{noIdleGain}, \texttt{readGap} & $M \ge N$ & $T \ge 1536N$ \\
+Whole-tensor copy (\texttt{Whole}) & \texttt{wholeExact}, \texttt{threeWay} & $M \ge N$ & $T \ge 1536N$ \\
+Pure rematerialization ($B < 7744$) & \texttt{pureExact}, \texttt{silent} & Infeasible & Infeasible \\
+Pure rematerialization ($B \ge 7744$) & \texttt{pureExact}, \texttt{silent} & $M \ge 0$ & $T \ge 0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}[Three-Way Separation, \texttt{Scatter.threeWay}, \texttt{Scatter.readGap}]\label{thm:three-way}
+\begingroup\emergencystretch=3em\sloppy
+For every $N \ge 1$ and every $B$ with $7488 \le B < 7744$, a budget pair $(M, T)$ is feasible exclusively under segmented prefix copying if and only if $M \ge N$ and $N(7744 - B) \le T < 1536N$. Across all $B$, pure rematerialization is feasible if and only if $B \ge 7744$ (\texttt{Scatter.pureExact}, \texttt{Scatter.silent}).\par\endgroup
+\end{theorem}
+
+\subsection{Untouched Residue Columns}
+
+To bound segmented payload from below without assuming contiguous storage after birth, \texttt{Scatter.lean} logs every relocated byte with its stage, node, tick, source offset, length, and destination offset. Fix one core of width $u \in \{1536, 1472, 1408, 1344\}$ and consider the residue columns $\{r + k u : k \in \mathbb{Z}_{\ge 0}\}$ for $r \in \{0, \dots, u - 1\}$. Any contiguous birth interval of width $w u$ intersects every residue column in exactly $w$ consecutive positions, regardless of byte alignment.
+
+If no copy command in that core covers residue $r$ in its source interval, every byte born in column $r$ remains pinned at its birth address for its entire lifetime (\texttt{Scatter.untouched}). Whenever $C \le 4u + r$, column $r$ holds at most four slots; projecting every live version onto its born bytes in column $r$ yields a valid unmovable four-slot execution of the core (\texttt{Residue.columnRun}), contradicting the five-slot lower bound in \texttt{Gap.Unbounded}. Thus every short column must be touched by at least one copied source byte. Because copy commands bind to specific stages and nodes, the four cores cannot share residue payments. Backward tracing from the single sink (\texttt{Scatter.outputs}) forces every segment to pay, yielding the general lower bound (\texttt{Obstruction.lower}) for $6208 \le B < 7744$:
+\begin{equation}
+  T \ge N \bigl((7744 - B)_+ + (7424 - B)_+ + (7104 - B)_+ + (6784 - B)_+\bigr),
+\end{equation}
+where $(z)_+ = \max(0, z)$. On $7488 \le B < 7744$, only the first term is positive, giving $T \ge N(7744 - B)$ and forcing at least one move per segment ($M \ge N$).
+
+\subsection{Why Idle Fragmentation Saves Zero Bytes}
+
+Suppose a segment moves fewer than $1536$ source bytes under \texttt{Readable}. Then core $0$ ($u = 1536$) retains at least one untouched residue column $r$. Every tensor born in that core places at least one logical index $a$ inside column $r$ at its birth base $x + a$. When a consumer executes a contiguous ordered read of that tensor starting at base $y$, the same logical byte must reside at $y + a$, forcing $y = x$ (\texttt{Readback.pinnedRead}).
+
+To prevent swapping to a recomputed version at a different base address, \texttt{Capacity.packThree} and \texttt{Capacity.packFour} count distinct occupied physical bytes at instant snapshot times, permitting idle versions to scatter arbitrarily. When $C < 5 \cdot 1536 = 7680$, the live working set rules out distinct $B$ versions supplying $E$ and $F$ and distinct $A$ versions supplying $B$ and $D$. Combining version uniqueness with birth-base pinning on actual read edges reconstructs all coexistence inequalities required by \texttt{Gap.lower} (\texttt{Readback.readCharge}), yielding a contradiction. Thus \texttt{Separation.noIdleGain} and \texttt{Separation.readGap} prove that ordered-read partial copying requires $M \ge N$ and $T \ge 1536N$, matching whole-tensor copying exactly.
+
+\subsection{Prefix-Rotation Upper Bounds}
+
+To achieve $T = N(7744 - B)$, place each movable buffer of width $w$ at $[x, x + w)$ and copy only a prefix of length $d$ into the immediately adjacent free interval $[x + w, x + w + d)$ before releasing $[x, x + d)$. The remaining physical footprint $[x + d, x + w + d)$ stays contiguous, yet its logical order wraps around: a consumer reads slice $[x + w, x + w + d)$ followed by $[x + d, x + w)$. Reading linearly from $x + d$ produces a cyclically rotated byte stream.
+
+Affine address templates over each capacity band (\texttt{Templates.lean}) verify non-overlap at both endpoints, extending to all intermediate integer capacities by \texttt{Affine.throughout}. Modules \texttt{Rotate.lean}, \texttt{Checks.lean}, and \texttt{Wire.lean} confirm disjoint copy destinations (\texttt{copySpace}), transient coexistence during copy execution (\texttt{Scene.transient}), and strict cross-stage handoffs at ticks $80j$ and $80j+1$ (\texttt{execute}). At $B = 7743$ bytes and $N = 4$, tensor $B_0$ in stage $0$ starts at absolute bytes $[3135, 4671)$; copying the single byte at $3135$ to $4671$ lets $E_0$ and $F_0$ assemble $B_0$ via two slices $[4671, 4672)$ and $[3136, 4671)$, using $4$ total bytes instead of $6144$ bytes for whole-tensor copying.
+
+\section{Dominating the Mixed-Band Frontier (\texorpdfstring{$6784$--$6911$}{6784-6911} Bytes)}
+
+On the mixed band $6784 \le B < 6912$, let $d = B - 6784$. A second affine prefix-rotation template performs four copies per segment with prefix lengths $(960 - d,\; 704 - d,\; 448 - d,\; 192)$ bytes, achieving budget pair
+\begin{equation}
+  (M, T) = \bigl(4N,\; N(2304 - 3d)\bigr).
+\end{equation}
+Every whole-copy schedule on this band satisfies $M \ge 4N$ and $T \ge N(2304 - 3d) + 2304N$ (\texttt{Separation.mixedBreak}). Thus this single segmented schedule strictly dominates all $N + 1$ points of the whole-copy Pareto frontier (\texttt{Separation.mixedSeparation}), matching the minimum copy count $4N$ while saving at least $2304N$ payload bytes.
+
+On $6784 \le B < 6912$, the residue-column lower bound evaluates to $N((960 - d) + (640 - d) + (320 - d) + (0)) = N(1920 - 3d)$ bytes. The gap between this lower bound and the $4$-copy witness $N(2304 - 3d)$ equals $384N$ bytes across the band. Finding the exact Pareto-optimal table for segmented prefix copies on $6784$--$6911$ bytes remains open.
+
+\section{Verification Architecture, Scope, and Open Problems}
+
+The export-only runner \texttt{Emit.lean} (imported by no proof module) outputs $641$ single-stage schedules spanning every integer capacity across the four modes: $128$ mixed ($6784$--$6911$), $256$ prefix ($7488$--$7743$), $256$ whole ($7488$--$7743$), and $1$ static ($7744$). An independent pure-stdlib Python byte machine (\texttt{python/byte\_machine.py}) assigns a unique nonzero integer token to every $(\text{producer}, \text{logical\_index})$ byte, checks non-overlapping writes, verifies source identity and logical slice order on every read, confirms residue-column coverage, and matches all $10$ shipped four-stage JSON traces listed in Table~\ref{tab:traces}.
+
+\begin{table}[t]
+\centering
+\caption{Summary of the $10$ verified four-stage ($148$-node) physical byte-address traces. Every trace runs $148$ operations, performs $212$ reads, executes $3$ stage handoffs, and hits peak live memory $6208$ bytes.}
+\label{tab:traces}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Trace File & Capacity $B$ & Copies & Payload (B) & Two-Slice Gathers & High-Water Addr \\
+\midrule
+\texttt{mixed\_6784.json} & 6784 & 16 & 9216 & 32 & 6784 \\
+\texttt{mixed\_6847.json} & 6847 & 16 & 8460 & 32 & 6847 \\
+\texttt{mixed\_6848.json} & 6848 & 16 & 8448 & 32 & 6848 \\
+\texttt{mixed\_6911.json} & 6911 & 16 & 7692 & 32 & 6911 \\
+\texttt{prefix\_7488.json} & 7488 & 4 & 1024 & 8 & 7488 \\
+\texttt{whole\_7488.json} & 7488 & 4 & 6144 & 0 & 7488 \\
+\texttt{prefix\_7619.json} & 7619 & 4 & 500 & 8 & 7619 \\
+\texttt{prefix\_7743.json} & 7743 & 4 & 4 & 8 & 7743 \\
+\texttt{whole\_7743.json} & 7743 & 4 & 6144 & 0 & 7488 \\
+\texttt{static\_7744.json} & 7744 & 0 & 0 & 0 & 7744 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begingroup\emergencystretch=3em\sloppy
+Table~\ref{tab:lean} inventories all $39$ pure-\texttt{Init} Lean~4.36.0 modules. Zero \texttt{set\_option} directives and zero forbidden tokens (\texttt{sorry}, \texttt{admit}, \texttt{axiom}, \texttt{sorryAx}, \texttt{native\_decide}, \texttt{unsafe}, \texttt{opaque}, \texttt{partial}, \texttt{extern}, \texttt{implemented\_by}, \texttt{run\_tac}, \texttt{run\_cmd}, \texttt{macro}, \texttt{elab}, \texttt{Mathlib}) appear anywhere in the codebase. Every module passes sequential \texttt{leanchecker -v} kernel replay in an isolated single-core \texttt{env -i} build, and all $201$ audited public theorems depend only on subsets of $\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$.\par\endgroup
+
+\begin{table}[t]
+\centering
+\caption{Complete layer inventory of all $39$ pure-\texttt{Init} Lean~4.36.0 modules ($290$ theorems, $201$ audited \texttt{\#print axioms} declarations, zero \texttt{set\_option} directives).}
+\label{tab:lean}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrr>{\raggedright\arraybackslash}p{0.48\textwidth}@{}}
+\toprule
+Layer & Modules & Theorems & Public Axioms & Files \\
+\midrule
+\texttt{Gap} & 5 & 41 & 24 & \texttt{Gap}, \texttt{Gap/\{Unbounded,Batch,Network,Cut\}} \\
+\texttt{Diamond} & 12 & 89 & 67 & \texttt{Diamond}, \texttt{Projection}, \texttt{Accounting}, \texttt{Carry}, \texttt{Walls}, \texttt{Frontier}, \texttt{Plan}, \texttt{Tables}, \texttt{Serial}, \texttt{Exact}, \texttt{Absolute}, \texttt{Canary} \\
+\texttt{River} & 8 & 70 & 55 & \texttt{River}, \texttt{Ports}, \texttt{Tiles}, \texttt{Stitch}, \texttt{Compose}, \texttt{Scaling}, \texttt{Skyline}, \texttt{Switch} \\
+\texttt{Scatter/Emit} & 14 & 90 & 55 & \texttt{Scatter}, \texttt{Residue}, \texttt{Obstruction}, \texttt{Affine}, \texttt{Rotate}, \texttt{Checks}, \texttt{Templates}, \texttt{Wire}, \texttt{Supply}, \texttt{Threshold}, \texttt{Capacity}, \texttt{Readback}, \texttt{Separation}, \texttt{Emit} \\
+\midrule
+Total & 39 & 290 & 201 & All axioms $\subseteq \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Thirteen destructive negative controls confirm rejection of invalid executions and weakened theorems: ten physical byte-machine mutations (write before release, zero-length prefix, one-byte overflow, reversed slices, single-base read of a rotated view, missing predecessor, early handoff release, shared clock tick, payload undercount, and scatter read under an ordered consumer) plus three Lean kernel mutations (\texttt{Remat} threshold $7743$, \texttt{readGap} ceiling $1535N$, and \texttt{mixedBreak} margin $2305N$).
+
+\paragraph{Honest Scope and Open Problems.}
+These theorems govern a specific synthetic $37N$-node diamond-chain graph family using symbolic move counts and byte payloads. They do not measure wall-clock latency, DMA descriptor overhead, SRAM bank conflicts, alignment padding, or off-chip spilling on real hardware. The principal open problem is closing the $384N$-byte gap on $6784 \le B < 6912$ between the residue-column lower bound $N(1920 - 3d)$ and the $4$-copy prefix witness $N(2304 - 3d)$, and extending residue-column pinning beyond synthetic diamond chains to compiler IRs with operator fusion and bank constraints.
+
+\begin{thebibliography}{99}
+
+\bibitem{sethi1975}
+R.~Sethi,
+\emph{Complete Register Allocation Problems},
+SIAM Journal on Computing, 4, pp.~226--248, 1975.
+doi:\texttt{10.1137/0204020}.
+
+\bibitem{griewank2000revolve}
+A.~Griewank and A.~Walther,
+\emph{Algorithm 799: revolve},
+ACM Transactions on Mathematical Software, 26, pp.~19--45, 2000.
+doi:\texttt{10.1145/347837.347846}.
+
+\bibitem{buchsbaum2003dsa}
+A.~L. Buchsbaum, H.~Karloff, C.~Kenyon, N.~Reingold, et al.,
+\emph{OPT versus LOAD in dynamic storage allocation},
+Proceedings of the Thirty-Fifth ACM Symposium on Theory of Computing (STOC), 2003.
+doi:\texttt{10.1145/780623.780624}.
+
+\bibitem{chen2016sublinear}
+T.~Chen, B.~Xu, C.~Zhang, and C.~Guestrin,
+\emph{Training Deep Nets with Sublinear Memory Cost},
+arXiv:1604.06174, 2016.
+
+\bibitem{jain2019checkmate}
+P.~Jain, A.~Jain, A.~Nrusimha, A.~Gholami, et al.,
+\emph{Checkmate: Breaking the Memory Wall with Optimal Tensor Rematerialization},
+arXiv:1910.02653, 2019.
+
+\bibitem{beaumont2024rotor}
+O.~Beaumont, L.~Eyraud-Dubois, J.~Herrmann, A.~Joly, et al.,
+\emph{Optimal Re-Materialization Strategies for Heterogeneous Chains: How to Train Deep Neural Networks with Limited Memory},
+ACM Transactions on Mathematical Software, 50, pp.~1--38, 2024.
+doi:\texttt{10.1145/3648633}.
+
+\bibitem{kirisame2020dtr}
+M.~Kirisame, S.~Lyubomirsky, A.~Haan, J.~Brennan, et al.,
+\emph{Dynamic Tensor Rematerialization},
+arXiv:2006.09616, 2020.
+
+\bibitem{demoura2021lean4}
+L.~de~Moura and S.~Ullrich,
+\emph{The Lean 4 Theorem Prover and Programming Language},
+Lecture Notes in Computer Science, pp.~625--635, Springer, 2021.
+doi:\texttt{10.1007/978-3-030-79876-5\_37}.
+
+\bibitem{dao2022flashattention}
+T.~Dao, D.~Y. Fu, S.~Ermon, A.~Rudra, et al.,
+\emph{FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness},
+arXiv:2205.14135, 2022.
+
+\bibitem{steiner2022olla}
+B.~Steiner, M.~Elhoushi, J.~Kahn, and J.~Hegarty,
+\emph{OLLA: Optimizing the Lifetime and Location of Arrays to Reduce the Memory Usage of Neural Networks},
+arXiv:2210.12924, 2022.
+
+\bibitem{bartan2023moccasin}
+B.~Bartan, H.~Li, H.~Teague, and C.~Lott,
+\emph{Moccasin: Efficient Tensor Rematerialization for Neural Networks},
+arXiv:2304.14463, 2023.
+
+\bibitem{li2023cosma}
+Y.~Li, A.~Gupta, and S.~Malik,
+\emph{Combined Scheduling, Memory Allocation and Tensor Replacement for Minimizing Off-Chip Data Accesses of DNN Accelerators},
+arXiv:2311.18246, 2023.
+
+\bibitem{jin2023peak}
+C.~Jin, M.~Purohit, Z.~Svitkina, and E.~Vee,
+\emph{New Tools for Peak Memory Scheduling},
+arXiv:2312.13526, 2023.
+
+\bibitem{shah2024fa3}
+J.~Shah, G.~Bikshandi, Y.~Zhang, V.~Thakkar, et al.,
+\emph{FlashAttention-3: Fast and Accurate Attention with Asynchrony and Low-precision},
+arXiv:2407.08608, 2024.
+
+\bibitem{lamprakos2025futureproof}
+C.~Lamprakos, P.~Xanthopoulos, M.~Katsaragakis, S.~Xydis, et al.,
+\emph{Futureproof Static Memory Planning},
+arXiv:2504.04874, 2025.
+
+\bibitem{huang2025stalloc}
+Z.~Huang, J.~Hu, H.~Lin, C.~Zhu, et al.,
+\emph{STAlloc: Enhancing Memory Efficiency in Large-Scale Model Training with Spatio-Temporal Planning},
+arXiv:2507.16274, 2025.
+
+\end{thebibliography}
+
+\end{document}

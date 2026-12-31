@@ -1,0 +1,366 @@
+{
+  "name": "diamond",
+  "inputs": {
+    "x": {
+      "bytes": 64,
+      "at": 0
+    }
+  },
+  "align": 64,
+  "capacity": 6208,
+  "nodes": {
+    "h0": {
+      "deps": [
+        "x"
+      ],
+      "bytes": 4608,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "a0": {
+      "deps": [
+        "h0"
+      ],
+      "bytes": 1536,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "p0": {
+      "deps": [
+        "a0"
+      ],
+      "bytes": 3072,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "b0": {
+      "deps": [
+        "a0",
+        "p0"
+      ],
+      "bytes": 1536,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "d0": {
+      "deps": [
+        "a0"
+      ],
+      "bytes": 1536,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "e0": {
+      "deps": [
+        "b0",
+        "d0"
+      ],
+      "bytes": 3072,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "f0": {
+      "deps": [
+        "b0",
+        "e0"
+      ],
+      "bytes": 1536,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "g0": {
+      "deps": [
+        "f0"
+      ],
+      "bytes": 4608,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "z0": {
+      "deps": [
+        "g0"
+      ],
+      "bytes": 64,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "h1": {
+      "deps": [
+        "z0"
+      ],
+      "bytes": 4416,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "a1": {
+      "deps": [
+        "h1"
+      ],
+      "bytes": 1472,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "p1": {
+      "deps": [
+        "a1"
+      ],
+      "bytes": 2944,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "b1": {
+      "deps": [
+        "a1",
+        "p1"
+      ],
+      "bytes": 1472,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "d1": {
+      "deps": [
+        "a1"
+      ],
+      "bytes": 1472,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "e1": {
+      "deps": [
+        "b1",
+        "d1"
+      ],
+      "bytes": 2944,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "f1": {
+      "deps": [
+        "b1",
+        "e1"
+      ],
+      "bytes": 1472,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "g1": {
+      "deps": [
+        "f1"
+      ],
+      "bytes": 4416,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "z1": {
+      "deps": [
+        "g1"
+      ],
+      "bytes": 64,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "h2": {
+      "deps": [
+        "z0"
+      ],
+      "bytes": 4224,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "a2": {
+      "deps": [
+        "h2"
+      ],
+      "bytes": 1408,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "p2": {
+      "deps": [
+        "a2"
+      ],
+      "bytes": 2816,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "b2": {
+      "deps": [
+        "a2",
+        "p2"
+      ],
+      "bytes": 1408,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "d2": {
+      "deps": [
+        "a2"
+      ],
+      "bytes": 1408,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "e2": {
+      "deps": [
+        "b2",
+        "d2"
+      ],
+      "bytes": 2816,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "f2": {
+      "deps": [
+        "b2",
+        "e2"
+      ],
+      "bytes": 1408,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "g2": {
+      "deps": [
+        "f2"
+      ],
+      "bytes": 4224,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "z2": {
+      "deps": [
+        "g2"
+      ],
+      "bytes": 64,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "h3": {
+      "deps": [
+        "z1",
+        "z2"
+      ],
+      "bytes": 4032,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "a3": {
+      "deps": [
+        "h3"
+      ],
+      "bytes": 1344,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "p3": {
+      "deps": [
+        "a3"
+      ],
+      "bytes": 2688,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "b3": {
+      "deps": [
+        "a3",
+        "p3"
+      ],
+      "bytes": 1344,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "d3": {
+      "deps": [
+        "a3"
+      ],
+      "bytes": 1344,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "e3": {
+      "deps": [
+        "b3",
+        "d3"
+      ],
+      "bytes": 2688,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "f3": {
+      "deps": [
+        "b3",
+        "e3"
+      ],
+      "bytes": 1344,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "g3": {
+      "deps": [
+        "f3"
+      ],
+      "bytes": 4032,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "z3": {
+      "deps": [
+        "g3"
+      ],
+      "bytes": 64,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "out": {
+      "deps": [
+        "z0",
+        "z1",
+        "z2",
+        "z3"
+      ],
+      "bytes": 64,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    }
+  },
+  "flop_budget": 37,
+  "outputs": [
+    "out"
+  ]
+}
