@@ -1,0 +1,1409 @@
+{
+  "inputs": {
+    "x": {
+      "bytes": 64,
+      "at": 0
+    }
+  },
+  "nodes": {
+    "s0_h0": {
+      "deps": [
+        "x"
+      ],
+      "bytes": 4608,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s0_a0": {
+      "deps": [
+        "s0_h0"
+      ],
+      "bytes": 1536,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s0_p0": {
+      "deps": [
+        "s0_a0"
+      ],
+      "bytes": 3072,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s0_b0": {
+      "deps": [
+        "s0_a0",
+        "s0_p0"
+      ],
+      "bytes": 1536,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s0_d0": {
+      "deps": [
+        "s0_a0"
+      ],
+      "bytes": 1536,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s0_e0": {
+      "deps": [
+        "s0_b0",
+        "s0_d0"
+      ],
+      "bytes": 3072,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s0_f0": {
+      "deps": [
+        "s0_b0",
+        "s0_e0"
+      ],
+      "bytes": 1536,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s0_g0": {
+      "deps": [
+        "s0_f0"
+      ],
+      "bytes": 4608,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s0_z0": {
+      "deps": [
+        "s0_g0"
+      ],
+      "bytes": 64,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s0_h1": {
+      "deps": [
+        "s0_z0"
+      ],
+      "bytes": 4416,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s0_a1": {
+      "deps": [
+        "s0_h1"
+      ],
+      "bytes": 1472,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s0_p1": {
+      "deps": [
+        "s0_a1"
+      ],
+      "bytes": 2944,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s0_b1": {
+      "deps": [
+        "s0_a1",
+        "s0_p1"
+      ],
+      "bytes": 1472,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s0_d1": {
+      "deps": [
+        "s0_a1"
+      ],
+      "bytes": 1472,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s0_e1": {
+      "deps": [
+        "s0_b1",
+        "s0_d1"
+      ],
+      "bytes": 2944,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s0_f1": {
+      "deps": [
+        "s0_b1",
+        "s0_e1"
+      ],
+      "bytes": 1472,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s0_g1": {
+      "deps": [
+        "s0_f1"
+      ],
+      "bytes": 4416,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s0_z1": {
+      "deps": [
+        "s0_g1"
+      ],
+      "bytes": 64,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s0_h2": {
+      "deps": [
+        "s0_z0"
+      ],
+      "bytes": 4224,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s0_a2": {
+      "deps": [
+        "s0_h2"
+      ],
+      "bytes": 1408,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s0_p2": {
+      "deps": [
+        "s0_a2"
+      ],
+      "bytes": 2816,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s0_b2": {
+      "deps": [
+        "s0_a2",
+        "s0_p2"
+      ],
+      "bytes": 1408,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s0_d2": {
+      "deps": [
+        "s0_a2"
+      ],
+      "bytes": 1408,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s0_e2": {
+      "deps": [
+        "s0_b2",
+        "s0_d2"
+      ],
+      "bytes": 2816,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s0_f2": {
+      "deps": [
+        "s0_b2",
+        "s0_e2"
+      ],
+      "bytes": 1408,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s0_g2": {
+      "deps": [
+        "s0_f2"
+      ],
+      "bytes": 4224,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s0_z2": {
+      "deps": [
+        "s0_g2"
+      ],
+      "bytes": 64,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s0_h3": {
+      "deps": [
+        "s0_z1",
+        "s0_z2"
+      ],
+      "bytes": 4032,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s0_a3": {
+      "deps": [
+        "s0_h3"
+      ],
+      "bytes": 1344,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s0_p3": {
+      "deps": [
+        "s0_a3"
+      ],
+      "bytes": 2688,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s0_b3": {
+      "deps": [
+        "s0_a3",
+        "s0_p3"
+      ],
+      "bytes": 1344,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s0_d3": {
+      "deps": [
+        "s0_a3"
+      ],
+      "bytes": 1344,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s0_e3": {
+      "deps": [
+        "s0_b3",
+        "s0_d3"
+      ],
+      "bytes": 2688,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s0_f3": {
+      "deps": [
+        "s0_b3",
+        "s0_e3"
+      ],
+      "bytes": 1344,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s0_g3": {
+      "deps": [
+        "s0_f3"
+      ],
+      "bytes": 4032,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s0_z3": {
+      "deps": [
+        "s0_g3"
+      ],
+      "bytes": 64,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s0_out": {
+      "deps": [
+        "s0_z0",
+        "s0_z1",
+        "s0_z2",
+        "s0_z3"
+      ],
+      "bytes": 64,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s1_h0": {
+      "deps": [
+        "s0_out"
+      ],
+      "bytes": 4608,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s1_a0": {
+      "deps": [
+        "s1_h0"
+      ],
+      "bytes": 1536,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s1_p0": {
+      "deps": [
+        "s1_a0"
+      ],
+      "bytes": 3072,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s1_b0": {
+      "deps": [
+        "s1_a0",
+        "s1_p0"
+      ],
+      "bytes": 1536,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s1_d0": {
+      "deps": [
+        "s1_a0"
+      ],
+      "bytes": 1536,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s1_e0": {
+      "deps": [
+        "s1_b0",
+        "s1_d0"
+      ],
+      "bytes": 3072,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s1_f0": {
+      "deps": [
+        "s1_b0",
+        "s1_e0"
+      ],
+      "bytes": 1536,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s1_g0": {
+      "deps": [
+        "s1_f0"
+      ],
+      "bytes": 4608,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s1_z0": {
+      "deps": [
+        "s1_g0"
+      ],
+      "bytes": 64,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s1_h1": {
+      "deps": [
+        "s1_z0"
+      ],
+      "bytes": 4416,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s1_a1": {
+      "deps": [
+        "s1_h1"
+      ],
+      "bytes": 1472,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s1_p1": {
+      "deps": [
+        "s1_a1"
+      ],
+      "bytes": 2944,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s1_b1": {
+      "deps": [
+        "s1_a1",
+        "s1_p1"
+      ],
+      "bytes": 1472,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s1_d1": {
+      "deps": [
+        "s1_a1"
+      ],
+      "bytes": 1472,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s1_e1": {
+      "deps": [
+        "s1_b1",
+        "s1_d1"
+      ],
+      "bytes": 2944,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s1_f1": {
+      "deps": [
+        "s1_b1",
+        "s1_e1"
+      ],
+      "bytes": 1472,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s1_g1": {
+      "deps": [
+        "s1_f1"
+      ],
+      "bytes": 4416,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s1_z1": {
+      "deps": [
+        "s1_g1"
+      ],
+      "bytes": 64,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s1_h2": {
+      "deps": [
+        "s1_z0"
+      ],
+      "bytes": 4224,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s1_a2": {
+      "deps": [
+        "s1_h2"
+      ],
+      "bytes": 1408,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s1_p2": {
+      "deps": [
+        "s1_a2"
+      ],
+      "bytes": 2816,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s1_b2": {
+      "deps": [
+        "s1_a2",
+        "s1_p2"
+      ],
+      "bytes": 1408,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s1_d2": {
+      "deps": [
+        "s1_a2"
+      ],
+      "bytes": 1408,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s1_e2": {
+      "deps": [
+        "s1_b2",
+        "s1_d2"
+      ],
+      "bytes": 2816,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s1_f2": {
+      "deps": [
+        "s1_b2",
+        "s1_e2"
+      ],
+      "bytes": 1408,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s1_g2": {
+      "deps": [
+        "s1_f2"
+      ],
+      "bytes": 4224,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s1_z2": {
+      "deps": [
+        "s1_g2"
+      ],
+      "bytes": 64,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s1_h3": {
+      "deps": [
+        "s1_z1",
+        "s1_z2"
+      ],
+      "bytes": 4032,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s1_a3": {
+      "deps": [
+        "s1_h3"
+      ],
+      "bytes": 1344,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s1_p3": {
+      "deps": [
+        "s1_a3"
+      ],
+      "bytes": 2688,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s1_b3": {
+      "deps": [
+        "s1_a3",
+        "s1_p3"
+      ],
+      "bytes": 1344,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s1_d3": {
+      "deps": [
+        "s1_a3"
+      ],
+      "bytes": 1344,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s1_e3": {
+      "deps": [
+        "s1_b3",
+        "s1_d3"
+      ],
+      "bytes": 2688,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s1_f3": {
+      "deps": [
+        "s1_b3",
+        "s1_e3"
+      ],
+      "bytes": 1344,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s1_g3": {
+      "deps": [
+        "s1_f3"
+      ],
+      "bytes": 4032,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s1_z3": {
+      "deps": [
+        "s1_g3"
+      ],
+      "bytes": 64,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s1_out": {
+      "deps": [
+        "s1_z0",
+        "s1_z1",
+        "s1_z2",
+        "s1_z3"
+      ],
+      "bytes": 64,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s2_h0": {
+      "deps": [
+        "s1_out"
+      ],
+      "bytes": 4608,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s2_a0": {
+      "deps": [
+        "s2_h0"
+      ],
+      "bytes": 1536,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s2_p0": {
+      "deps": [
+        "s2_a0"
+      ],
+      "bytes": 3072,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s2_b0": {
+      "deps": [
+        "s2_a0",
+        "s2_p0"
+      ],
+      "bytes": 1536,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s2_d0": {
+      "deps": [
+        "s2_a0"
+      ],
+      "bytes": 1536,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s2_e0": {
+      "deps": [
+        "s2_b0",
+        "s2_d0"
+      ],
+      "bytes": 3072,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s2_f0": {
+      "deps": [
+        "s2_b0",
+        "s2_e0"
+      ],
+      "bytes": 1536,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s2_g0": {
+      "deps": [
+        "s2_f0"
+      ],
+      "bytes": 4608,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s2_z0": {
+      "deps": [
+        "s2_g0"
+      ],
+      "bytes": 64,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s2_h1": {
+      "deps": [
+        "s2_z0"
+      ],
+      "bytes": 4416,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s2_a1": {
+      "deps": [
+        "s2_h1"
+      ],
+      "bytes": 1472,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s2_p1": {
+      "deps": [
+        "s2_a1"
+      ],
+      "bytes": 2944,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s2_b1": {
+      "deps": [
+        "s2_a1",
+        "s2_p1"
+      ],
+      "bytes": 1472,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s2_d1": {
+      "deps": [
+        "s2_a1"
+      ],
+      "bytes": 1472,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s2_e1": {
+      "deps": [
+        "s2_b1",
+        "s2_d1"
+      ],
+      "bytes": 2944,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s2_f1": {
+      "deps": [
+        "s2_b1",
+        "s2_e1"
+      ],
+      "bytes": 1472,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s2_g1": {
+      "deps": [
+        "s2_f1"
+      ],
+      "bytes": 4416,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s2_z1": {
+      "deps": [
+        "s2_g1"
+      ],
+      "bytes": 64,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s2_h2": {
+      "deps": [
+        "s2_z0"
+      ],
+      "bytes": 4224,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s2_a2": {
+      "deps": [
+        "s2_h2"
+      ],
+      "bytes": 1408,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s2_p2": {
+      "deps": [
+        "s2_a2"
+      ],
+      "bytes": 2816,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s2_b2": {
+      "deps": [
+        "s2_a2",
+        "s2_p2"
+      ],
+      "bytes": 1408,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s2_d2": {
+      "deps": [
+        "s2_a2"
+      ],
+      "bytes": 1408,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s2_e2": {
+      "deps": [
+        "s2_b2",
+        "s2_d2"
+      ],
+      "bytes": 2816,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s2_f2": {
+      "deps": [
+        "s2_b2",
+        "s2_e2"
+      ],
+      "bytes": 1408,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s2_g2": {
+      "deps": [
+        "s2_f2"
+      ],
+      "bytes": 4224,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s2_z2": {
+      "deps": [
+        "s2_g2"
+      ],
+      "bytes": 64,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s2_h3": {
+      "deps": [
+        "s2_z1",
+        "s2_z2"
+      ],
+      "bytes": 4032,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s2_a3": {
+      "deps": [
+        "s2_h3"
+      ],
+      "bytes": 1344,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s2_p3": {
+      "deps": [
+        "s2_a3"
+      ],
+      "bytes": 2688,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s2_b3": {
+      "deps": [
+        "s2_a3",
+        "s2_p3"
+      ],
+      "bytes": 1344,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s2_d3": {
+      "deps": [
+        "s2_a3"
+      ],
+      "bytes": 1344,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s2_e3": {
+      "deps": [
+        "s2_b3",
+        "s2_d3"
+      ],
+      "bytes": 2688,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s2_f3": {
+      "deps": [
+        "s2_b3",
+        "s2_e3"
+      ],
+      "bytes": 1344,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s2_g3": {
+      "deps": [
+        "s2_f3"
+      ],
+      "bytes": 4032,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s2_z3": {
+      "deps": [
+        "s2_g3"
+      ],
+      "bytes": 64,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s2_out": {
+      "deps": [
+        "s2_z0",
+        "s2_z1",
+        "s2_z2",
+        "s2_z3"
+      ],
+      "bytes": 64,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s3_h0": {
+      "deps": [
+        "s2_out"
+      ],
+      "bytes": 4608,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s3_a0": {
+      "deps": [
+        "s3_h0"
+      ],
+      "bytes": 1536,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s3_p0": {
+      "deps": [
+        "s3_a0"
+      ],
+      "bytes": 3072,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s3_b0": {
+      "deps": [
+        "s3_a0",
+        "s3_p0"
+      ],
+      "bytes": 1536,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s3_d0": {
+      "deps": [
+        "s3_a0"
+      ],
+      "bytes": 1536,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s3_e0": {
+      "deps": [
+        "s3_b0",
+        "s3_d0"
+      ],
+      "bytes": 3072,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s3_f0": {
+      "deps": [
+        "s3_b0",
+        "s3_e0"
+      ],
+      "bytes": 1536,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s3_g0": {
+      "deps": [
+        "s3_f0"
+      ],
+      "bytes": 4608,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s3_z0": {
+      "deps": [
+        "s3_g0"
+      ],
+      "bytes": 64,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s3_h1": {
+      "deps": [
+        "s3_z0"
+      ],
+      "bytes": 4416,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s3_a1": {
+      "deps": [
+        "s3_h1"
+      ],
+      "bytes": 1472,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s3_p1": {
+      "deps": [
+        "s3_a1"
+      ],
+      "bytes": 2944,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s3_b1": {
+      "deps": [
+        "s3_a1",
+        "s3_p1"
+      ],
+      "bytes": 1472,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s3_d1": {
+      "deps": [
+        "s3_a1"
+      ],
+      "bytes": 1472,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s3_e1": {
+      "deps": [
+        "s3_b1",
+        "s3_d1"
+      ],
+      "bytes": 2944,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s3_f1": {
+      "deps": [
+        "s3_b1",
+        "s3_e1"
+      ],
+      "bytes": 1472,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s3_g1": {
+      "deps": [
+        "s3_f1"
+      ],
+      "bytes": 4416,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s3_z1": {
+      "deps": [
+        "s3_g1"
+      ],
+      "bytes": 64,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s3_h2": {
+      "deps": [
+        "s3_z0"
+      ],
+      "bytes": 4224,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s3_a2": {
+      "deps": [
+        "s3_h2"
+      ],
+      "bytes": 1408,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s3_p2": {
+      "deps": [
+        "s3_a2"
+      ],
+      "bytes": 2816,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s3_b2": {
+      "deps": [
+        "s3_a2",
+        "s3_p2"
+      ],
+      "bytes": 1408,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s3_d2": {
+      "deps": [
+        "s3_a2"
+      ],
+      "bytes": 1408,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s3_e2": {
+      "deps": [
+        "s3_b2",
+        "s3_d2"
+      ],
+      "bytes": 2816,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s3_f2": {
+      "deps": [
+        "s3_b2",
+        "s3_e2"
+      ],
+      "bytes": 1408,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s3_g2": {
+      "deps": [
+        "s3_f2"
+      ],
+      "bytes": 4224,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s3_z2": {
+      "deps": [
+        "s3_g2"
+      ],
+      "bytes": 64,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s3_h3": {
+      "deps": [
+        "s3_z1",
+        "s3_z2"
+      ],
+      "bytes": 4032,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s3_a3": {
+      "deps": [
+        "s3_h3"
+      ],
+      "bytes": 1344,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s3_p3": {
+      "deps": [
+        "s3_a3"
+      ],
+      "bytes": 2688,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s3_b3": {
+      "deps": [
+        "s3_a3",
+        "s3_p3"
+      ],
+      "bytes": 1344,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s3_d3": {
+      "deps": [
+        "s3_a3"
+      ],
+      "bytes": 1344,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s3_e3": {
+      "deps": [
+        "s3_b3",
+        "s3_d3"
+      ],
+      "bytes": 2688,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s3_f3": {
+      "deps": [
+        "s3_b3",
+        "s3_e3"
+      ],
+      "bytes": 1344,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s3_g3": {
+      "deps": [
+        "s3_f3"
+      ],
+      "bytes": 4032,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s3_z3": {
+      "deps": [
+        "s3_g3"
+      ],
+      "bytes": 64,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    },
+    "s3_out": {
+      "deps": [
+        "s3_z0",
+        "s3_z1",
+        "s3_z2",
+        "s3_z3"
+      ],
+      "bytes": 64,
+      "scratch": 0,
+      "flops": 1,
+      "limit": 1
+    }
+  },
+  "outputs": [
+    "s3_out"
+  ]
+}

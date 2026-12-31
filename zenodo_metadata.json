@@ -1,0 +1,31 @@
+{
+  "metadata": {
+    "title": "Exact 3-Way Rematerialization & Segmented-Read Separation on 37N Diamond Chains (Lean 4.36.0)",
+    "upload_type": "software",
+    "publication_date": "2026-12-31",
+    "creators": [
+      {
+        "name": "Li, Zining",
+        "affiliation": "Independent Researcher"
+      }
+    ],
+    "description": "Exact dual-budget characterization (`r07_pi`, `Separation.lean`, `Threshold.lean`) on a `37N`-node single-sink diamond chain with shared SRAM capacity `B` (including 64-byte input), allowing arbitrary byte addresses, unlimited recomputation, multi-versioning, and cross-segment interleaving: - For `B in [7488, 7743]`, partial copy with segmented logical reads needs `N` moves and **`N*(7744 - B)` bytes** (at `B=7743`: **1 byte/segment**), whereas contiguous-read partial copy and whole-block copy both need **`1536N` bytes**, and pure recomputation is **infeasible** (exact threshold `7744`). Limitations: Proven for the synthetic 37N diamond-chain family only (not a hardware wall-clock speedup claim); 384N byte gap remains between upper/lower bounds in the segmented model at 6784-6911 B.",
+    "access_right": "open",
+    "license": "mit-license",
+    "keywords": [
+      "rematerialization",
+      "pebbling",
+      "SRAM scheduling",
+      "Lean 4",
+      "compiler theory"
+    ],
+    "version": "1.0.0",
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/kingsgold/sram-remat-37n-separation-lean4",
+        "relation": "isSupplementTo",
+        "scheme": "url"
+      }
+    ]
+  }
+}

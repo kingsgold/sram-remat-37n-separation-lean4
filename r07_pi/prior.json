@@ -1,0 +1,629 @@
+{
+  "previous": 706,
+  "files": {
+    "r06_pi/PROOF.md": [
+      33204,
+      "0b3ca92c31fb3bb772f0e274ba1a879566d9298f9b29250b0879c1831d3bcf91"
+    ],
+    "r06_pi/README.md": [
+      33204,
+      "078d932f4154b5104f4831dcdbc8edf56c2234178a17817be09af98d145fb48a"
+    ],
+    "r06_pi/STATUS.md": [
+      33204,
+      "9e67f645d467b09bc464cd2d6c3b7faadd089d8036a0dd844234a5b4edca9edc"
+    ],
+    "r06_pi/dev.py": [
+      33204,
+      "656c2893ba574317cbea55e7d8073402b61b1f16f51c0a9c758104a349646a1d"
+    ],
+    "r06_pi/examples/b6784/k0/expanded.json": [
+      33204,
+      "ab513a879454c602d6b462c30aacf0a26ca2aa512dd519619eaa851272cf898f"
+    ],
+    "r06_pi/examples/b6784/k0/graph.json": [
+      33204,
+      "22ec085487e174783da1c8c9d01033db7ad7fea2a6fe9d6e6a447f2977452263"
+    ],
+    "r06_pi/examples/b6784/k0/mapped.json": [
+      33204,
+      "bb282df5c0d1328c52a6801a9bb313ebdc7b2ef275a1a4702da5356bc607775e"
+    ],
+    "r06_pi/examples/b6784/k0/trace.json": [
+      33204,
+      "93321845be823aa5e97a168c9482988aab21ebef627f66c8f199d01fb0bcd8d1"
+    ],
+    "r06_pi/examples/b6784/k1/expanded.json": [
+      33204,
+      "9f16bd20b7b6436c886859d7455a7101c89aa3a0cc0f7de7d97a58eb59935896"
+    ],
+    "r06_pi/examples/b6784/k1/graph.json": [
+      33204,
+      "22ec085487e174783da1c8c9d01033db7ad7fea2a6fe9d6e6a447f2977452263"
+    ],
+    "r06_pi/examples/b6784/k1/mapped.json": [
+      33204,
+      "c1d9656a27dfa9afb7826eb15a3146d9950eab72fe39c8b268164c6b88ec43dd"
+    ],
+    "r06_pi/examples/b6784/k1/trace.json": [
+      33204,
+      "b113a50eb034145570be502bfea5df27196d4a3ab25449c4202566248c4dd2b6"
+    ],
+    "r06_pi/examples/b6784/k2/expanded.json": [
+      33204,
+      "54aeafaa7089d15cb7aa522b47fb4bed6b6f773d615a4604f820fdd822451b69"
+    ],
+    "r06_pi/examples/b6784/k2/graph.json": [
+      33204,
+      "22ec085487e174783da1c8c9d01033db7ad7fea2a6fe9d6e6a447f2977452263"
+    ],
+    "r06_pi/examples/b6784/k2/mapped.json": [
+      33204,
+      "4a1cbc42fa7950c9ff2b59d0771abf09922ebeb5f3b210a323bdda0af5bbe4b6"
+    ],
+    "r06_pi/examples/b6784/k2/trace.json": [
+      33204,
+      "1452851c277e3cdae4b769538c4a663994fdeec11c0aa30173e67ac1e5353e25"
+    ],
+    "r06_pi/examples/b6784/k3/expanded.json": [
+      33204,
+      "625826ab3131bc5451477a1cf6fab5069c0d827a34d26aea035508bec863fed2"
+    ],
+    "r06_pi/examples/b6784/k3/graph.json": [
+      33204,
+      "22ec085487e174783da1c8c9d01033db7ad7fea2a6fe9d6e6a447f2977452263"
+    ],
+    "r06_pi/examples/b6784/k3/mapped.json": [
+      33204,
+      "11008289168864b015ee3c764a1e442cff3c3650fdad58cfbee4b3939a4b2189"
+    ],
+    "r06_pi/examples/b6784/k3/trace.json": [
+      33204,
+      "a91de0a457a124518230ccf3fb8f4e794e42b16b583c740f6d189b105e8cb8b3"
+    ],
+    "r06_pi/examples/b6784/k4/expanded.json": [
+      33204,
+      "fde7bf85997fd08e99810b2fb82d47decd429ec9573fa6b2350f151aa8a52631"
+    ],
+    "r06_pi/examples/b6784/k4/graph.json": [
+      33204,
+      "22ec085487e174783da1c8c9d01033db7ad7fea2a6fe9d6e6a447f2977452263"
+    ],
+    "r06_pi/examples/b6784/k4/mapped.json": [
+      33204,
+      "db7fa043a3e286576b8240a2031692922d4454e8174d00857bea290f8ad3df23"
+    ],
+    "r06_pi/examples/b6784/k4/trace.json": [
+      33204,
+      "268b9f4424698ab4c8486f9025e27a42620a9d16abb811a3faad60595d187cbe"
+    ],
+    "r06_pi/examples/b6848/k0/expanded.json": [
+      33204,
+      "eb6cc844b6517da08ca20d92f94c9eac60c5fc018e6d685570fa310be8ab5319"
+    ],
+    "r06_pi/examples/b6848/k0/graph.json": [
+      33204,
+      "28fb829cc924cb7ead1de6c2580c22bdf1e850becf3073ab0c3f9503e1d3d6de"
+    ],
+    "r06_pi/examples/b6848/k0/mapped.json": [
+      33204,
+      "bb282df5c0d1328c52a6801a9bb313ebdc7b2ef275a1a4702da5356bc607775e"
+    ],
+    "r06_pi/examples/b6848/k0/trace.json": [
+      33204,
+      "93321845be823aa5e97a168c9482988aab21ebef627f66c8f199d01fb0bcd8d1"
+    ],
+    "r06_pi/examples/b6848/k1/expanded.json": [
+      33204,
+      "dda4c414ad072e380c0336682b593dca0e8ca79ed2dcf1020057c47aeb061017"
+    ],
+    "r06_pi/examples/b6848/k1/graph.json": [
+      33204,
+      "28fb829cc924cb7ead1de6c2580c22bdf1e850becf3073ab0c3f9503e1d3d6de"
+    ],
+    "r06_pi/examples/b6848/k1/mapped.json": [
+      33204,
+      "4a36fa690f5018d069162d79b0d97d3c063d1a5ea0a5432bbec380ef2c6be12b"
+    ],
+    "r06_pi/examples/b6848/k1/trace.json": [
+      33204,
+      "3f5934c6ec42de4fb18ea51fc8e7766c6b081ad645e62f735747b68e00b511ff"
+    ],
+    "r06_pi/examples/b6848/k2/expanded.json": [
+      33204,
+      "5141c288b34acb8033a72e6ecdd34dcbd1a66eea9be2a975a0a5abde941647c9"
+    ],
+    "r06_pi/examples/b6848/k2/graph.json": [
+      33204,
+      "28fb829cc924cb7ead1de6c2580c22bdf1e850becf3073ab0c3f9503e1d3d6de"
+    ],
+    "r06_pi/examples/b6848/k2/mapped.json": [
+      33204,
+      "69cab9d207f1c771a78d27e479812ea1b95e821e9413d63bea0914bb6f3e4dfa"
+    ],
+    "r06_pi/examples/b6848/k2/trace.json": [
+      33204,
+      "daedff4a5630b5b9fc57eeb986b543e69a1986ceaf8d6af4ab048a95a4b4b01c"
+    ],
+    "r06_pi/examples/b6848/k3/expanded.json": [
+      33204,
+      "9e1826c2633519357935351c141e12f8099df9df11ac2d641415848667c08d3f"
+    ],
+    "r06_pi/examples/b6848/k3/graph.json": [
+      33204,
+      "28fb829cc924cb7ead1de6c2580c22bdf1e850becf3073ab0c3f9503e1d3d6de"
+    ],
+    "r06_pi/examples/b6848/k3/mapped.json": [
+      33204,
+      "3125aeafbf7e84e4561445d28ef116b2e92d09c0366cbc2eb4db896ca9d5c727"
+    ],
+    "r06_pi/examples/b6848/k3/trace.json": [
+      33204,
+      "76620aeb56be365f212583fa213bbab2ffe9cc6bc8886b4f60883ca356b0afda"
+    ],
+    "r06_pi/examples/b6848/k4/expanded.json": [
+      33204,
+      "8a35a9b7a472a0b61b35a544af092348fce4c1cad839a19c7010fd17150e360c"
+    ],
+    "r06_pi/examples/b6848/k4/graph.json": [
+      33204,
+      "28fb829cc924cb7ead1de6c2580c22bdf1e850becf3073ab0c3f9503e1d3d6de"
+    ],
+    "r06_pi/examples/b6848/k4/mapped.json": [
+      33204,
+      "3a3e4720346dde6d7f563d3f4667650713a0cc00557078c9792879901d1b3b5e"
+    ],
+    "r06_pi/examples/b6848/k4/trace.json": [
+      33204,
+      "d803f7bd298b5e82c4c95921372d973a900c6016409299767afc952d722c5d86"
+    ],
+    "r06_pi/examples.py": [
+      33204,
+      "d43e8e2a646292a9517e4f89b2588444e452f3612d030cfc67b4d8076a18196b"
+    ],
+    "r06_pi/experiments.md": [
+      33204,
+      "c2244f76164edc6c07b7a02d76a2509e446ce95c3d7be7c5fbc0a5174243367d"
+    ],
+    "r06_pi/lead_audit/audit_r06_pi.json": [
+      33204,
+      "a6c53fc2b2f117f662de4f5d621b2cfec3e3bcb18bc8ca12dd7d9e088eb28f17"
+    ],
+    "r06_pi/lead_audit/cold.py": [
+      33204,
+      "2cd24769f4a6059156cf2ebf35d9795942315cb756fd58a815c0844403eb241e"
+    ],
+    "r06_pi/lead_audit/dev_20261228233337971366/River.lean": [
+      33204,
+      "9a5ae603384bd7af66b44c00d8bf83c028c899f45c3a3e1fec54ba6fa8e0016f"
+    ],
+    "r06_pi/lead_audit/dev_20261228233337971366/River.olean": [
+      33204,
+      "d72b155130e0ebcf7f7597343a7fa5e6828c884df0054975dbc1fa4eb315584a"
+    ],
+    "r06_pi/lead_audit/dev_20261228233337971366/replay.log": [
+      33204,
+      "edaca6c08d9424a196a6996d134ef0078798f0ce45d5fcb7b1e69284d5df59d1"
+    ],
+    "r06_pi/lead_audit/dev_20261228233337971366/success": [
+      33204,
+      "c651fb24fb58458ad6e371273fc57b7ad913437e3c231441cb743783d2d16ebb"
+    ],
+    "r06_pi/lead_audit/dev_20261228233457985358/Ports.lean": [
+      33204,
+      "de1ae4a5b6675a8139e7353054b36b4d3f47037d9159a16e2dee192eaae92202"
+    ],
+    "r06_pi/lead_audit/dev_20261228233457985358/replay.log": [
+      33204,
+      "418959cb718d65bd2227f83d48fca98fcef9183a24220f7f550cb18568d21680"
+    ],
+    "r06_pi/lead_audit/dev_20261228233522063633/Ports.lean": [
+      33204,
+      "995b7a7f0e4d03c93fa6825c9f11c9270c1d79f064673298c97a21592c62d0fd"
+    ],
+    "r06_pi/lead_audit/dev_20261228233522063633/Ports.olean": [
+      33204,
+      "0e7e1a860f8f8903da4f8f2362ebd1a0767dfbb561f3dd677fa914c8c234daee"
+    ],
+    "r06_pi/lead_audit/dev_20261228233522063633/replay.log": [
+      33204,
+      "78176fd6c43119ac7ed0cea71e7a1839be699255ffc97b7c8d12f077a2c0965b"
+    ],
+    "r06_pi/lead_audit/dev_20261228233522063633/success": [
+      33204,
+      "c651fb24fb58458ad6e371273fc57b7ad913437e3c231441cb743783d2d16ebb"
+    ],
+    "r06_pi/lead_audit/dev_20261228233625397459/Tiles.lean": [
+      33204,
+      "74058d1f5a63de1f8f56af659e7e12aa266ef6fcc11818795ff12d24020d3726"
+    ],
+    "r06_pi/lead_audit/dev_20261228233625397459/Tiles.olean": [
+      33204,
+      "f6058c435ef91064d845be1bd5e9445e6d303748d9cdc69943a320ac9c902749"
+    ],
+    "r06_pi/lead_audit/dev_20261228233625397459/replay.log": [
+      33204,
+      "dc9ae2e627d1fce25c0e68b32e23b675e4d203c6d81f7271972a589b10f65965"
+    ],
+    "r06_pi/lead_audit/dev_20261228233625397459/success": [
+      33204,
+      "c651fb24fb58458ad6e371273fc57b7ad913437e3c231441cb743783d2d16ebb"
+    ],
+    "r06_pi/lead_audit/dev_20261228233708426243/Stitch.lean": [
+      33204,
+      "9e8567ac8e21fa3e54e226aaf949fe5d1170ca8eb4b9ab544012e22a168bfe53"
+    ],
+    "r06_pi/lead_audit/dev_20261228233708426243/Stitch.olean": [
+      33204,
+      "863571490af0a398edcc9ddf417f9445cd96fb125c00ac073eade198c5518bbc"
+    ],
+    "r06_pi/lead_audit/dev_20261228233708426243/replay.log": [
+      33204,
+      "42ea641ae03c5e9eab82f6ae8d48c060862cd96b960e100d3f0506d0dd016562"
+    ],
+    "r06_pi/lead_audit/dev_20261228233708426243/success": [
+      33204,
+      "c651fb24fb58458ad6e371273fc57b7ad913437e3c231441cb743783d2d16ebb"
+    ],
+    "r06_pi/lead_audit/dev_20261228233723459345/Compose.lean": [
+      33204,
+      "0085218c47b1147094778e9e2ca348ecdd38c267347d26e53d634262ac33cfd1"
+    ],
+    "r06_pi/lead_audit/dev_20261228233723459345/Compose.olean": [
+      33204,
+      "9af7107ca0acd06aacd8f80a23245a040add8f955e2a99d1b61132aa1eb0ae37"
+    ],
+    "r06_pi/lead_audit/dev_20261228233723459345/replay.log": [
+      33204,
+      "963b9bbdc3d70209e9bfc3c138bd677751888b0b8d96fb3c995eb71a8d6b8f5c"
+    ],
+    "r06_pi/lead_audit/dev_20261228233723459345/success": [
+      33204,
+      "c651fb24fb58458ad6e371273fc57b7ad913437e3c231441cb743783d2d16ebb"
+    ],
+    "r06_pi/lead_audit/dev_20261228233801986118/Scaling.lean": [
+      33204,
+      "8686b12540f5e1d07cac024408bec36fb91e8b9f606085c1216d892531dedcad"
+    ],
+    "r06_pi/lead_audit/dev_20261228233801986118/Scaling.olean": [
+      33204,
+      "73ad2debb410ed5a37a92ea3c529f4e3745f830c3d3470e96cff8cffbdfe4da8"
+    ],
+    "r06_pi/lead_audit/dev_20261228233801986118/replay.log": [
+      33204,
+      "ef938d27531daf41e42fc6f829b913e39baa8d09b1926bf34380667df27855ce"
+    ],
+    "r06_pi/lead_audit/dev_20261228233801986118/success": [
+      33204,
+      "c651fb24fb58458ad6e371273fc57b7ad913437e3c231441cb743783d2d16ebb"
+    ],
+    "r06_pi/lead_audit/dev_20261228233820184299/Compose.lean": [
+      33204,
+      "57bae92fa1465a16e5309d4209c3d6c441e3c193980a449278e81f95e30ab978"
+    ],
+    "r06_pi/lead_audit/dev_20261228233820184299/Compose.olean": [
+      33204,
+      "196c4eaa3824063d3b684f040ecce40c1912dee620093453bde11b92918562a8"
+    ],
+    "r06_pi/lead_audit/dev_20261228233820184299/replay.log": [
+      33204,
+      "c49114f5dc2a0b38e67747e56c58aab2e1e08886d241572a5590818e2b5ebc28"
+    ],
+    "r06_pi/lead_audit/dev_20261228233820184299/success": [
+      33204,
+      "c651fb24fb58458ad6e371273fc57b7ad913437e3c231441cb743783d2d16ebb"
+    ],
+    "r06_pi/lead_audit/dev_20261228233906569590/Skyline.lean": [
+      33204,
+      "1a6f2dc70c4939ea30a9dcffb3bb2d1e4fb47b17fc8005f31f767b6b9843a053"
+    ],
+    "r06_pi/lead_audit/dev_20261228233906569590/Skyline.olean": [
+      33204,
+      "0fd7966215d2c545b33a1068ee4db24b81261858a7d68cc6865c6ca3cf224ad1"
+    ],
+    "r06_pi/lead_audit/dev_20261228233906569590/replay.log": [
+      33204,
+      "8c35365f290ca72cfcd023004d2ea891ff11f0e93021a705ad2f111481749b28"
+    ],
+    "r06_pi/lead_audit/dev_20261228233906569590/success": [
+      33204,
+      "c651fb24fb58458ad6e371273fc57b7ad913437e3c231441cb743783d2d16ebb"
+    ],
+    "r06_pi/lead_audit/dev_20261228234223584580/Switch.lean": [
+      33204,
+      "99ca66ddea244b1d912079b782c13ec3d0db60078bd5ddf944b1947c8829427e"
+    ],
+    "r06_pi/lead_audit/dev_20261228234223584580/Switch.olean": [
+      33204,
+      "8463eb845b15294b9d375f37710b094c8f2028778ef741b532ec7d8bd2209b94"
+    ],
+    "r06_pi/lead_audit/dev_20261228234223584580/replay.log": [
+      33204,
+      "a13d34f3d8101c20fe46fcbec60e8ce3933d353e6787d29599ff74d3a27a48d3"
+    ],
+    "r06_pi/lead_audit/dev_20261228234223584580/success": [
+      33204,
+      "c651fb24fb58458ad6e371273fc57b7ad913437e3c231441cb743783d2d16ebb"
+    ],
+    "r06_pi/lead_audit/kernel_20261228234427461816/.lake/build/lib/lean/Absolute.olean": [
+      33204,
+      "a6c9cb8d7081058cdeaee47e7394e7b30c88f4b27717bee7ef4180f289ef6870"
+    ],
+    "r06_pi/lead_audit/kernel_20261228234427461816/.lake/build/lib/lean/Accounting.olean": [
+      33204,
+      "123072ee83b366510e4f7cf2790f32be4cc165ca32e933ab1c4ae03ad01e0deb"
+    ],
+    "r06_pi/lead_audit/kernel_20261228234427461816/.lake/build/lib/lean/Canary.olean": [
+      33204,
+      "840413a26ebf406bb08c98853e4db113a2553f10b15602b51cd3fc61a929e12e"
+    ],
+    "r06_pi/lead_audit/kernel_20261228234427461816/.lake/build/lib/lean/Carry.olean": [
+      33204,
+      "65cc80b635bed6a27a6d40cdc0ae0dc8a062368d916503796b588a660e04a605"
+    ],
+    "r06_pi/lead_audit/kernel_20261228234427461816/.lake/build/lib/lean/Compose.olean": [
+      33204,
+      "196c4eaa3824063d3b684f040ecce40c1912dee620093453bde11b92918562a8"
+    ],
+    "r06_pi/lead_audit/kernel_20261228234427461816/.lake/build/lib/lean/Diamond.olean": [
+      33204,
+      "14c48c1c2e4332130604e9069ba6a103130ee5ace808b3dc80500e1a78d1bc83"
+    ],
+    "r06_pi/lead_audit/kernel_20261228234427461816/.lake/build/lib/lean/Exact.olean": [
+      33204,
+      "3eaa1345e10c36d094aa6cab4b8209ecc6461363c86ef7f1c44473e4c217188e"
+    ],
+    "r06_pi/lead_audit/kernel_20261228234427461816/.lake/build/lib/lean/Frontier.olean": [
+      33204,
+      "bf7ebb2a047332817fe926f6e97674ec1b5f61d0c2454e6fa51c494bd6cb3567"
+    ],
+    "r06_pi/lead_audit/kernel_20261228234427461816/.lake/build/lib/lean/Gap/Batch.olean": [
+      33204,
+      "9604bf68d3fa993e89f76f9173b38ab588fa3cc2c2f2738ad0ad3085f3cde66a"
+    ],
+    "r06_pi/lead_audit/kernel_20261228234427461816/.lake/build/lib/lean/Gap/Cut.olean": [
+      33204,
+      "440b392a27333357cf928ad9e0c435888a5bbb8817759b195593efea0bad8537"
+    ],
+    "r06_pi/lead_audit/kernel_20261228234427461816/.lake/build/lib/lean/Gap/Network.olean": [
+      33204,
+      "2876dec8ffcacef47d1b8e65c21c3f17c15ee780a62358a258af259b808232d2"
+    ],
+    "r06_pi/lead_audit/kernel_20261228234427461816/.lake/build/lib/lean/Gap/Unbounded.olean": [
+      33204,
+      "a5f534f2a37bd1dfb9511cf701d8dc5e6328343fe1f58681b7224b9cb9d5fa7c"
+    ],
+    "r06_pi/lead_audit/kernel_20261228234427461816/.lake/build/lib/lean/Gap.olean": [
+      33204,
+      "b5430fe9834296c5500fed8624171e4a45ef641da4e51d16dd49fa1d300a0e41"
+    ],
+    "r06_pi/lead_audit/kernel_20261228234427461816/.lake/build/lib/lean/Plan.olean": [
+      33204,
+      "037c5dc7cebdd525457a0edfe9572265420a8e035274e240cf6f6b5d7dc6430e"
+    ],
+    "r06_pi/lead_audit/kernel_20261228234427461816/.lake/build/lib/lean/Ports.olean": [
+      33204,
+      "0e7e1a860f8f8903da4f8f2362ebd1a0767dfbb561f3dd677fa914c8c234daee"
+    ],
+    "r06_pi/lead_audit/kernel_20261228234427461816/.lake/build/lib/lean/Projection.olean": [
+      33204,
+      "fc9e401fbd1c30ef1a57ea2ebb51dce6613ac4c9834aa08b3eb7b5d36ed39ce7"
+    ],
+    "r06_pi/lead_audit/kernel_20261228234427461816/.lake/build/lib/lean/River.olean": [
+      33204,
+      "d72b155130e0ebcf7f7597343a7fa5e6828c884df0054975dbc1fa4eb315584a"
+    ],
+    "r06_pi/lead_audit/kernel_20261228234427461816/.lake/build/lib/lean/Scaling.olean": [
+      33204,
+      "73ad2debb410ed5a37a92ea3c529f4e3745f830c3d3470e96cff8cffbdfe4da8"
+    ],
+    "r06_pi/lead_audit/kernel_20261228234427461816/.lake/build/lib/lean/Serial.olean": [
+      33204,
+      "d8b1248ac2b7bd49136b07c1471561b82c96effed80957cec204ee040d5c7740"
+    ],
+    "r06_pi/lead_audit/kernel_20261228234427461816/.lake/build/lib/lean/Skyline.olean": [
+      33204,
+      "0fd7966215d2c545b33a1068ee4db24b81261858a7d68cc6865c6ca3cf224ad1"
+    ],
+    "r06_pi/lead_audit/kernel_20261228234427461816/.lake/build/lib/lean/Stitch.olean": [
+      33204,
+      "863571490af0a398edcc9ddf417f9445cd96fb125c00ac073eade198c5518bbc"
+    ],
+    "r06_pi/lead_audit/kernel_20261228234427461816/.lake/build/lib/lean/Switch.olean": [
+      33204,
+      "8463eb845b15294b9d375f37710b094c8f2028778ef741b532ec7d8bd2209b94"
+    ],
+    "r06_pi/lead_audit/kernel_20261228234427461816/.lake/build/lib/lean/Tables.olean": [
+      33204,
+      "599966a6728e1e44bb5f0cb237358b3d59c8b208d495ae796ca730cd9f285e57"
+    ],
+    "r06_pi/lead_audit/kernel_20261228234427461816/.lake/build/lib/lean/Tiles.olean": [
+      33204,
+      "f6058c435ef91064d845be1bd5e9445e6d303748d9cdc69943a320ac9c902749"
+    ],
+    "r06_pi/lead_audit/kernel_20261228234427461816/.lake/build/lib/lean/Walls.olean": [
+      33204,
+      "acf698f48f2ae50788c1b44520ec3d1170d598cd99abd4bcf95f1736adb960cd"
+    ],
+    "r06_pi/lead_audit/kernel_20261228234427461816/Absolute.lean": [
+      33204,
+      "d9feb955cf590c682999d65385e30adf4d3b5fbc3d8d599da252b478d7f9928c"
+    ],
+    "r06_pi/lead_audit/kernel_20261228234427461816/Accounting.lean": [
+      33204,
+      "0652e949f9760bcee81516f158c478ddc130d8f53a82a435a046bf70f7e2eabc"
+    ],
+    "r06_pi/lead_audit/kernel_20261228234427461816/Canary.lean": [
+      33204,
+      "884de0cee6605514606936430a02a2e5b590f49d0aa8dcdf3952179cc2b7f94e"
+    ],
+    "r06_pi/lead_audit/kernel_20261228234427461816/Carry.lean": [
+      33204,
+      "eaf178bc597bff473eba12c6deedf020c7897e6bd32cfa88ca2f438c6a743a11"
+    ],
+    "r06_pi/lead_audit/kernel_20261228234427461816/Compose.lean": [
+      33204,
+      "57bae92fa1465a16e5309d4209c3d6c441e3c193980a449278e81f95e30ab978"
+    ],
+    "r06_pi/lead_audit/kernel_20261228234427461816/Diamond.lean": [
+      33204,
+      "f5363eeb731ee1af15a20fd394ed24b93c890ff40507baae0c8e3cee4c3f1931"
+    ],
+    "r06_pi/lead_audit/kernel_20261228234427461816/Exact.lean": [
+      33204,
+      "d098c835013b0312a86cb2b24c78e2591afcadca6bddf2e2958d216eae2f2285"
+    ],
+    "r06_pi/lead_audit/kernel_20261228234427461816/Frontier.lean": [
+      33204,
+      "470499832cacd1fe75ce5f7dd9a027864e6d3555e2672434ae31bfef62dc85f9"
+    ],
+    "r06_pi/lead_audit/kernel_20261228234427461816/Gap/Batch.lean": [
+      33204,
+      "fb1ab80f08aeac62eb1ff3261e0488012c15cdb7b333bfa368c8c5a089331955"
+    ],
+    "r06_pi/lead_audit/kernel_20261228234427461816/Gap/Cut.lean": [
+      33204,
+      "a2c6b4b3930e151312e1654113bc7d8d369272b89d65f7433c456490060a8d68"
+    ],
+    "r06_pi/lead_audit/kernel_20261228234427461816/Gap/Network.lean": [
+      33204,
+      "75b42870b9197ed096b2545596eb53afa583ef9563d302d5b872a8f18202a6b9"
+    ],
+    "r06_pi/lead_audit/kernel_20261228234427461816/Gap/Unbounded.lean": [
+      33204,
+      "2381154f968fb167ffb7b55624610fd1bdff90fb2f06196e8866a8d39cd69e87"
+    ],
+    "r06_pi/lead_audit/kernel_20261228234427461816/Gap.lean": [
+      33204,
+      "6cd9549584c256d6dee9d6c4d7942d316dd67ed9fcd5a38d467c06333b00441f"
+    ],
+    "r06_pi/lead_audit/kernel_20261228234427461816/Plan.lean": [
+      33204,
+      "35cddceaaac585c3dd9f00f347d79d1acc03ccc5c46a09d56a06fcb94df844d4"
+    ],
+    "r06_pi/lead_audit/kernel_20261228234427461816/Ports.lean": [
+      33204,
+      "995b7a7f0e4d03c93fa6825c9f11c9270c1d79f064673298c97a21592c62d0fd"
+    ],
+    "r06_pi/lead_audit/kernel_20261228234427461816/Projection.lean": [
+      33204,
+      "cf302587f588cb56604a69c34bc988fdc1d52355376c62eeec90ad4c79610129"
+    ],
+    "r06_pi/lead_audit/kernel_20261228234427461816/River.lean": [
+      33204,
+      "9a5ae603384bd7af66b44c00d8bf83c028c899f45c3a3e1fec54ba6fa8e0016f"
+    ],
+    "r06_pi/lead_audit/kernel_20261228234427461816/Scaling.lean": [
+      33204,
+      "8686b12540f5e1d07cac024408bec36fb91e8b9f606085c1216d892531dedcad"
+    ],
+    "r06_pi/lead_audit/kernel_20261228234427461816/Serial.lean": [
+      33204,
+      "72379c4e81e0bc6c576d1110e3200a452ff28110f7bbd2203f81f203da0b123c"
+    ],
+    "r06_pi/lead_audit/kernel_20261228234427461816/Skyline.lean": [
+      33204,
+      "1a6f2dc70c4939ea30a9dcffb3bb2d1e4fb47b17fc8005f31f767b6b9843a053"
+    ],
+    "r06_pi/lead_audit/kernel_20261228234427461816/Stitch.lean": [
+      33204,
+      "9e8567ac8e21fa3e54e226aaf949fe5d1170ca8eb4b9ab544012e22a168bfe53"
+    ],
+    "r06_pi/lead_audit/kernel_20261228234427461816/Switch.lean": [
+      33204,
+      "99ca66ddea244b1d912079b782c13ec3d0db60078bd5ddf944b1947c8829427e"
+    ],
+    "r06_pi/lead_audit/kernel_20261228234427461816/Tables.lean": [
+      33204,
+      "055585a9f76801d673b7c260ecb841e83767d70f7f687bf278394f80c679ad1e"
+    ],
+    "r06_pi/lead_audit/kernel_20261228234427461816/Tiles.lean": [
+      33204,
+      "74058d1f5a63de1f8f56af659e7e12aa266ef6fcc11818795ff12d24020d3726"
+    ],
+    "r06_pi/lead_audit/kernel_20261228234427461816/Walls.lean": [
+      33204,
+      "92c7af2e5bd4fbc74c786fbe1aa5e72888e4cb01da2373b28427927a97803267"
+    ],
+    "r06_pi/lead_audit/kernel_20261228234427461816/cold.sh": [
+      33204,
+      "e63ae655d39d344d8bf8509fca2b9124e5b674376e2aa568f9bab6590ee49964"
+    ],
+    "r06_pi/lead_audit/kernel_20261228234427461816/lake-manifest.json": [
+      33204,
+      "96d01f895f3150526e0d29994d6efcbc09b67b86a477816b06d34794e668e005"
+    ],
+    "r06_pi/lead_audit/kernel_20261228234427461816/lakefile.toml": [
+      33204,
+      "cff4993439ef76f72ce55af89e0e151636e7f31bce2f1017bd3ade21725a8ef9"
+    ],
+    "r06_pi/lead_audit/kernel_20261228234427461816/lean-toolchain": [
+      33204,
+      "afe3232fad0e6ae0807a6825a5ffd95b6db2b36ee03c7bd719cca6e6cd0de5a1"
+    ],
+    "r06_pi/lead_audit/kernel_20261228234427461816/replay.log": [
+      33204,
+      "87ac80e9efaa919994b116713582dde7274561900254b6c515124dc6746c7796"
+    ],
+    "r06_pi/lead_audit/prior.py": [
+      33204,
+      "f0a7493a2cc65b93fb86a7e4242dea8ef0d7aff866d7f8593dd7f5acdc755ab5"
+    ],
+    "r06_pi/lead_audit/replay.py": [
+      33204,
+      "c763a735696b85240163e4ee0fc36f57f2c97e3ec39493914dddf705ac634550"
+    ],
+    "r06_pi/lead_audit/wires.py": [
+      33204,
+      "ae38ad9bc8c2f94b5fae1aa9145934b370ff7454b4f4648910f3c3937998b456"
+    ],
+    "r06_pi/lean/Compose.lean": [
+      33204,
+      "57bae92fa1465a16e5309d4209c3d6c441e3c193980a449278e81f95e30ab978"
+    ],
+    "r06_pi/lean/Ports.lean": [
+      33204,
+      "995b7a7f0e4d03c93fa6825c9f11c9270c1d79f064673298c97a21592c62d0fd"
+    ],
+    "r06_pi/lean/River.lean": [
+      33204,
+      "9a5ae603384bd7af66b44c00d8bf83c028c899f45c3a3e1fec54ba6fa8e0016f"
+    ],
+    "r06_pi/lean/Scaling.lean": [
+      33204,
+      "8686b12540f5e1d07cac024408bec36fb91e8b9f606085c1216d892531dedcad"
+    ],
+    "r06_pi/lean/Skyline.lean": [
+      33204,
+      "1a6f2dc70c4939ea30a9dcffb3bb2d1e4fb47b17fc8005f31f767b6b9843a053"
+    ],
+    "r06_pi/lean/Stitch.lean": [
+      33204,
+      "9e8567ac8e21fa3e54e226aaf949fe5d1170ca8eb4b9ab544012e22a168bfe53"
+    ],
+    "r06_pi/lean/Switch.lean": [
+      33204,
+      "99ca66ddea244b1d912079b782c13ec3d0db60078bd5ddf944b1947c8829427e"
+    ],
+    "r06_pi/lean/Tiles.lean": [
+      33204,
+      "74058d1f5a63de1f8f56af659e7e12aa266ef6fcc11818795ff12d24020d3726"
+    ],
+    "r06_pi/lean/cold.sh": [
+      33204,
+      "e63ae655d39d344d8bf8509fca2b9124e5b674376e2aa568f9bab6590ee49964"
+    ],
+    "r06_pi/prior.json": [
+      33060,
+      "67b7cbf630734f8c1ef92c243ad2e1ed56c7f8e5c29d00d7700dff1c6b4ceddc"
+    ],
+    "r06_pi/replay.sh": [
+      33204,
+      "d7a1bea2adaee3b32146566253bc3ae060eb65adb7811298f826d42bfc7cef54"
+    ],
+    "r06_pi/seal.py": [
+      33204,
+      "e95f504e10b1e5809e0ebbee0a5bbc7aef86ad2ce5d511e89337caf2317dce0c"
+    ]
+  }
+}
